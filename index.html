@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC Media | Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --purple-dark: #4c1d95;
+    --purple-glow: rgba(124, 58, 237, 0.3);
+    --pink: #ec4899;
+    --bg: #06030f;
+    --bg2: #0a0518;
+    --card: #0f0a1e;
+    --border: rgba(124, 58, 237, 0.25);
+    --text: #f0ebff;
+    --muted: #6b7280;
+    --muted2: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 18px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(6, 3, 15, 0.85);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none; letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    color: var(--muted2); text-decoration: none;
+    font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--purple-light); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff !important;
+    padding: 9px 22px !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* CANVAS */
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 120px 20px 80px;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border);
+    background: rgba(124,58,237,0.1);
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--purple-light);
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 12px;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+  .hero h1 .line2 {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--muted2); max-width: 520px;
+    line-height: 1.8; margin: 20px auto 48px;
+    font-weight: 300;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.6s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff; padding: 15px 36px;
+    border-radius: 8px; font-size: 14px;
+    font-weight: 600; letter-spacing: 0.5px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.5); }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--purple-light); padding: 15px 36px;
+    border-radius: 8px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--purple-light); background: rgba(124,58,237,0.1); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    animation: fadeUp 0.9s ease 0.8s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTION BASE */
+  .section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--purple-light);
+    margin-bottom: 14px; display: block; text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; text-align: center;
+    margin-bottom: 14px; line-height: 1.2;
+  }
+  .section-sub { color: var(--muted2); text-align: center; font-size: 15px; line-height: 1.7; margin-bottom: 64px; }
+
+  /* SERVICES */
+  .services-bg { background: var(--bg2); padding: 100px 20px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 40px 36px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--purple); box-shadow: 0 20px 40px rgba(124,58,237,0.2); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(236,72,153,0.2));
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 24px;
+  }
+  .service-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; }
+  .service-card p { color: var(--muted2); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+  .service-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--purple-light);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .portfolio-item {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative; cursor: pointer;
+    background: var(--card);
+  }
+  .portfolio-item img {
+    width: 100%; display: block;
+    aspect-ratio: 1; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .portfolio-item:hover img { transform: scale(1.08); }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(76,29,149,0.9) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 20px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay-text { }
+  .portfolio-overlay-text span {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--purple-light);
+    display: block; margin-bottom: 4px;
+  }
+  .portfolio-overlay-text p { font-size: 15px; font-weight: 600; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.95);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; object-fit: contain; }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    color: #fff; font-size: 2rem; cursor: pointer;
+    background: rgba(124,58,237,0.3); border: none;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: var(--purple); }
+
+  /* PRICING */
+  .pricing-bg { background: var(--bg2); padding: 100px 20px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+  .pricing-card {
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 48px 36px;
+    text-align: center; background: var(--card);
+    position: relative; transition: transform 0.3s, border-color 0.3s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.featured { border-color: var(--purple); background: linear-gradient(135deg, #0f0a1e, #130d2a); }
+  .featured-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 18px; border-radius: 50px; white-space: nowrap;
+  }
+  .pricing-card h3 { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted2); margin-bottom: 24px; }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 1;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .price-unit { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .pricing-divider { width: 48px; height: 2px; background: linear-gradient(90deg, var(--purple), var(--pink)); margin: 24px auto; border-radius: 2px; }
+  .pricing-card p { color: var(--muted2); font-size: 14px; line-height: 1.7; }
+
+  /* WHY ME */
+  .whyme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .whyme-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px 32px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .whyme-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+  .whyme-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 16px; line-height: 1;
+  }
+  .whyme-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .whyme-card p { color: var(--muted2); font-size: 14px; line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section { padding: 100px 20px; text-align: center; position: relative; z-index: 1; }
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; margin-bottom: 14px;
+  }
+  .contact-section h2 span {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .contact-section p { color: var(--muted2); font-size: 15px; margin-bottom: 48px; }
+  .contact-grid { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; max-width: 600px; margin: 0 auto 48px; }
+  .contact-card {
+    flex: 1; min-width: 220px;
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 24px;
+    text-decoration: none; color: var(--text);
+    background: var(--card);
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+  }
+  .contact-card:hover { border-color: var(--purple); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(124,58,237,0.2); }
+  .contact-card-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--purple-light); margin-bottom: 10px; display: block; }
+  .contact-card-val { font-size: 13px; color: var(--muted2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 28px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 1px; position: relative; z-index: 1;
+  }
+  footer span { color: var(--purple-light); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 28px; }
+    .section { padding: 70px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particles"></canvas>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">x</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AC Media</a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    Social Media Manager for Food Businesses
+  </div>
+  <h1>
+    Premium content<br>
+    <span class="line2">that brings customers</span>
+  </h1>
+  <p class="hero-sub">I help restaurants, cafes, and food businesses grow their Instagram presence with scroll-stopping content that actually converts.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Work With Me</a>
+    <a href="#portfolio" class="btn-ghost">View My Work</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Delivery</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Food</div>
+      <div class="stat-label">Niche Only</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-bg" id="services">
+  <span class="section-label">What I Offer</span>
+  <h2 class="section-title reveal">Premium Services</h2>
+  <p class="section-sub reveal">Professional content designed to grow your restaurant's online presence.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">&#9728;</div>
+      <h3>Instagram Post Design</h3>
+      <p>Eye-catching promotional posts for your menu, special offers, and events. Designed to stop the scroll and drive customers to your door.</p>
+      <span class="service-tag">Starting at Rs. 800</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">&#9654;</div>
+      <h3>Reels Cover Design</h3>
+      <p>Professional cover thumbnails for your Instagram Reels. On-brand, consistent, and designed to attract maximum views and profile visits.</p>
+      <span class="service-tag">Starting at Rs. 1,000</span>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div class="section" id="portfolio">
+  <span class="section-label">Sample Work</span>
+  <h2 class="section-title reveal">Selected Projects</h2>
+  <p class="section-sub reveal">Demo designs created for restaurant and food businesses.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal" onclick="openLightbox('grillhouse.jpg')">
+      <img src="grillhouse.jpg" alt="The Grillhouse">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-text">
+          <span>Discount Post</span>
+          <p>The Grillhouse</p>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" onclick="openLightbox('elegance.jpg')">
+      <img src="elegance.jpg" alt="Elegance Restaurant">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-text">
+          <span>Promo Post</span>
+          <p>Elegance Restaurant</p>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" onclick="openLightbox('biryani.jpg')">
+      <img src="biryani.jpg" alt="Chicken Biryani">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-text">
+          <span>Food Post</span>
+          <p>Chicken Biryani</p>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" onclick="openLightbox('matcha.jpg')">
+      <img src="matcha.jpg" alt="Matcha Cafe">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-text">
+          <span>Cafe Post</span>
+          <p>Matcha Made Your Way</p>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" onclick="openLightbox('coffee.jpg')">
+      <img src="coffee.jpg" alt="Iced Coffee">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-text">
+          <span>Drink Post</span>
+          <p>Iced Coffee</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-bg" id="pricing">
+  <span class="section-label">Investment</span>
+  <h2 class="section-title reveal">Simple Pricing</h2>
+  <p class="section-sub reveal">Transparent pricing. No hidden charges. Price confirmed before work begins.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <h3>Trial Post</h3>
+      <div class="price-amount">Rs.800</div>
+      <div class="price-unit">per post</div>
+      <div class="pricing-divider"></div>
+      <p>Try my service with a single post. See the quality before committing to more.</p>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="featured-badge">Most Popular</div>
+      <h3>Standard Post</h3>
+      <div class="price-amount">Rs.1,000</div>
+      <div class="price-unit">starting at / per post</div>
+      <div class="pricing-divider"></div>
+      <p>Professional post design based on complexity. Covers Instagram posts and Reels covers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY ME -->
+<div class="section" id="whyme">
+  <span class="section-label">Why Choose Me</span>
+  <h2 class="section-title reveal">Why AC Media</h2>
+  <p class="section-sub reveal">Here is why restaurants and cafes trust me with their content.</p>
+  <div class="whyme-grid">
+    <div class="whyme-card reveal">
+      <div class="whyme-num">01</div>
+      <h3>Fast Delivery</h3>
+      <p>Your posts delivered within 24-48 hours. No delays, no excuses.</p>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-num">02</div>
+      <h3>Restaurant Focused</h3>
+      <p>I work exclusively with restaurants, cafes and food businesses. I understand what your customers want to see.</p>
+    </div>
+       <div class="whyme-card reveal">
+      <div class="whyme-num">03</div>
+      <h3>Results-Driven Design</h3>
+      <p>Every post is designed with one goal — to bring more customers to your door.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <span class="section-label">Get In Touch</span>
+  <h2>Ready to <span>Grow?</span></h2>
+  <p>Let's talk about how I can help your restaurant get more customers online.</p>
+  <div class="contact-grid">
+    <a href="mailto:uddinrafique169@gmail.com" class="contact-card">
+      <span class="contact-card-label">Email</span>
+      <span class="contact-card-val">uddinrafique169@gmail.com</span>
+    </a>
+    <a href="https://www.instagram.com/__adil___35" target="_blank" class="contact-card">
+      <span class="contact-card-label">Instagram</span>
+      <span class="contact-card-val">@__adil___35</span>
+    </a>
+  </div>
+  <a href="mailto:uddinrafique169@gmail.com" class="btn-primary">Send Me a Message</a>
+</section>
+
+<footer>
+  <span>AC Media</span> &nbsp;&middot;&nbsp; Social Media Manager &nbsp;&middot;&nbsp; 2026
+</footer>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 0.5,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.4,
+    o: Math.random() * 0.5 + 0.1
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(167, 139, 250, ${p.o})`;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// LIGHTBOX
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+</script>
+</body>
+</html>
